@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZZZZZZ</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f5f5;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    p {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #si {
+      background: #4CAF50;
+      color: white;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+    }
+
+    #foto {
+      display: none;
+      max-width: 300px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    @keyframes girarYCrecer {
+      from {
+        transform: rotate(0deg) scale(0.5);
+      }
+      to {
+        transform: rotate(1080deg) scale(2.5);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p>¿Quieres ser mi novia?</p>
+    <div class="botones">
+      <button id="si">Sí</button>
+      <button id="no">No</button>
+    </div>
+    <img id="foto" src="foto1.jpg" alt="Foto">
+  </div>
+
+  <script>
+    const botonSi = document.getElementById('si');
+    const botonNo = document.getElementById('no');
+    const foto = document.getElementById('foto');
+    let escala = 1;
+
+    botonNo.addEventListener('click', () => {
+      escala += 0.2;
+      botonSi.style.transform = `scale(${escala})`;
+    });
+
+    botonSi.addEventListener('click', () => {
+      foto.style.display = 'block';
+      foto.style.animation = 'girarYCrecer 2s ease-in-out forwards';
+    });
+  </script>
+</body>
+</html>
